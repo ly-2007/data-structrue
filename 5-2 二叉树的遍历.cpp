@@ -1,8 +1,10 @@
 #include <iostream>
 #include <stack>
+#include <queue>
 using namespace std;
 
 #define TElemType int
+#define MaxSize 100
 
 typedef struct BiNode
 {
@@ -56,7 +58,7 @@ bool PostOrderTraverse(BiTree T)
 
 // 非递归遍历 中序，左根右
 
-//这个stack 的 push和pop需要自己定义
+//这个stack 的 push和pop需要自己定义（伪代码）
 bool InOrderTraverse(BiTree T)
 {   
     BiTree p = T;
@@ -68,9 +70,34 @@ bool InOrderTraverse(BiTree T)
             p = p->lchild;
         }else{
             BiNode q = a.pop();
+            visit(q);
             p = q->rchild;
         }
     }
 
     return true;
+}
+
+//二叉树层次遍历 利用队列，感觉好巧妙哇
+//使用队列类型定义：
+typedef struct{
+    BiNode data[MaxSize];
+    int front,rear; //队头和队尾指针
+}SqQueue;
+
+void LevelOrder(BiNode *b){
+    BiNode *p;
+    SqQueue *qu;
+    InitQueue(qu);
+    enQueue(qu,b);//将根结点b入队
+    while(!QueueEmpty(qu)){
+        deQueue(qu,p); //出队到p
+        visit(p);
+        if(p->lchild != nullptr){
+            enQueue(qu,p->lchild);
+        }
+        if(p->rchild != nullptr){
+            enQueue(qu,p->rchild);
+        }
+    }
 }
