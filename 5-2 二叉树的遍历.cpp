@@ -13,17 +13,17 @@ typedef struct BiNode
 } BiNode, *BiTree;                  // 同时定义了tree的头指针
 
 // 访问结点-->依需求而定
-bool visit(BiNode *a)
+void visit(BiNode *a)
 {
     cout << a->data << ' ';
 }
 
 // 时间复杂度均为O(n)
 // 先序遍历(根左右)，BiTree一开始指向根结点
-bool PreOrderTraverse(BiTree T)
+void PreOrderTraverse(BiTree T)
 {
     if (T == nullptr)
-        return true;
+        return ;
     else
     {
         visit(T);                    // d
@@ -32,10 +32,10 @@ bool PreOrderTraverse(BiTree T)
     }
 }
 // 中序遍历
-bool InOrderTraverse(BiTree T)
+void InOrderTraverse(BiTree T)
 {
     if (T == nullptr)
-        return true;
+        return ;
     else
     {
         InOrderTraverse(T->lchild);
@@ -44,10 +44,10 @@ bool InOrderTraverse(BiTree T)
     }
 }
 // 后序遍历
-bool PostOrderTraverse(BiTree T)
+void PostOrderTraverse(BiTree T)
 {
     if (T == nullptr)
-        return true;
+        return ;
     else
     {
         PostOrderTraverse(T->lchild);
@@ -56,20 +56,21 @@ bool PostOrderTraverse(BiTree T)
     }
 }
 
-// 非递归遍历 中序，左根右
+// 非递归遍历 中序，左根右 栈里存指针
 
 //这个stack 的 push和pop需要自己定义（伪代码）
-bool InOrderTraverse(BiTree T)
+bool InOrderTraverse2(BiTree T)
 {   
     BiTree p = T;
-    stack<BiNode> a;
+    stack<BiTree> a;
     while (p || !a.empty())
     {
         if(p) {
-            a.push(T);
+            a.push(p);
             p = p->lchild;
         }else{
-            BiNode q = a.pop();
+            BiNode* q = a.top();
+            a.pop();
             visit(q);
             p = q->rchild;
         }
@@ -79,25 +80,37 @@ bool InOrderTraverse(BiTree T)
 }
 
 //二叉树层次遍历 利用队列，感觉好巧妙哇
-//使用队列类型定义：
-typedef struct{
-    BiNode data[MaxSize];
-    int front,rear; //队头和队尾指针
-}SqQueue;
+
 
 void LevelOrder(BiNode *b){
-    BiNode *p;
-    SqQueue *qu;
-    InitQueue(qu);
-    enQueue(qu,b);//将根结点b入队
-    while(!QueueEmpty(qu)){
-        deQueue(qu,p); //出队到p
+    if(!b) return ;
+    queue<BiTree> qu;
+    qu.push(b);
+    while(!qu.empty()){
+        BiNode* p = qu.front(); //出队到p
+        qu.pop();
         visit(p);
         if(p->lchild != nullptr){
-            enQueue(qu,p->lchild);
+            qu.push(p->lchild);
         }
         if(p->rchild != nullptr){
-            enQueue(qu,p->rchild);
+            qu.push(p->rchild);
         }
     }
+}
+
+int main(){
+    BiNode n1{1,nullptr,nullptr}, n2{2,nullptr,nullptr}, n3{3,nullptr,nullptr};
+    BiNode n4{4,nullptr,nullptr}, n5{5,nullptr,nullptr}, n6{6,nullptr,nullptr};
+    n1.lchild = &n2; n1.rchild = &n3;
+    n2.lchild = &n4; n2.rchild = &n5;
+    n3.lchild = &n6;
+
+    cout << "先序: "; PreOrderTraverse(&n1); cout << "\n";
+    cout << "中序: "; InOrderTraverse(&n1);  cout << "\n";
+    cout << "后序: "; PostOrderTraverse(&n1); cout << "\n";
+    cout << "非递归中序: "; InOrderTraverse2(&n1); cout << "\n";
+    cout << "层次: "; LevelOrder(&n1); cout << "\n";
+
+    return 0;
 }
