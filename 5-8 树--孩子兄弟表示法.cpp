@@ -1,7 +1,7 @@
 #include<iostream>
 using namespace std;
 
-#define ElemType char;
+#define ElemType char
 typedef struct CSNode{
     ElemType data;
     struct CSNode *firstchild,*nextsibling;

@@ -28,8 +28,7 @@ void InThreading(BiThrNode *p){
     InThreading(p->rchild);//右
 }
 
-//建立带头结点的中序线索树
-void InOrderThreading(BiThr)
+
 int main(){
 
 
