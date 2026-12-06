@@ -66,7 +66,7 @@ int main(){
     int n;
     cin>>n;
     HuffmanTree H = nullptr;
-    HuffmanTree(H,n);
+    CreateHuffmanTree(H,n);
     int m = 2*n-1;
     for(int i = 1;i<= m;i++){
         cout << i << ": w=" << H[i].weight
@@ -74,6 +74,6 @@ int main(){
              << " l=" << H[i].lch
              << " r=" << H[i].rch << endl;
     }
-    delete []H
+    delete []H;
     return 0;
 }
