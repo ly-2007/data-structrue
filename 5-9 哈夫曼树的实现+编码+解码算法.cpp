@@ -1,5 +1,6 @@
 #include<iostream>
 #include<climits>
+#include<cstring>
 using namespace std;
 
 //定义结点类型
@@ -59,7 +60,30 @@ void CreateHuffmanTree(HuffmanTree &HT,int n){
     }
 }
  
-
+//哈夫曼编码算法
+typedef char **HuffmanCode;
+void CreateHuffmanCode(HuffmanTree HT,HuffmanCode &HC,int n){
+    //从叶子到根逆向求每个字符的哈夫曼编码，存储在编码表HC中
+    HC = new char*[n+1]; //分配n个字符编码的头指针矢量
+    char *cd = new char[n];   //分配临时存放编码的动态数组空间
+    cd[n-1] = '\0'; //编码结束符
+    
+    for(int i = 1;i<=n;i++){
+        int start = n-1;
+        int c = i;
+        int f = HT[i].parent;
+        while(f != 0){
+            --start;
+            if(HT[f].lch == c) cd[start] = '0';
+            else cd[start] = '1';
+            c = f;
+            f = HT[f].parent;
+        }
+        HC[i] = new char[n-start];
+        strcpy(HC[i],&cd[start]);
+    }
+    delete[] cd;
+}
 
 
 int main(){
